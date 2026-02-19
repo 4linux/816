@@ -1,0 +1,21 @@
+services:
+  proxy:
+    image: nginx:alpine
+    container_name: frontend-proxy
+    ports: ["3000:3000"]
+    volumes:
+      - ./proxy/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - frontend_blue
+      - frontend_green
+    restart: unless-stopped
+
+  frontend_blue:
+    image: ghcr.io/SEU_USUARIO_NO_GITHUB/pedidos-estoque/frontend:TAG_BLUE
+    container_name: frontend_blue
+    restart: unless-stopped
+
+  frontend_green:
+    image: ghcr.io/SEU_USUARIO_NO_GITHUB/pedidos-estoque/frontend:TAG_GREEN
+    container_name: frontend_green
+    restart: unless-stopped

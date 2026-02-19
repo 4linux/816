@@ -1,0 +1,21 @@
+filebeat.inputs:
+  - type: filestream
+    id: kafka-logs
+    enabled: true
+    paths:
+      - /opt/kafka/logs/server.log
+      - /opt/kafka/logs/controller.log
+      - /opt/kafka/logs/state-change.log
+      - /opt/kafka/logs/kafka-request.log
+      - /opt/kafka/logs/kafka-authorizer.log
+      - /opt/kafka/logs/log-cleaner.log
+      - /opt/kafka/logs/*.log.*
+    exclude_files: ['\.gz$']
+
+    fields:
+      service: kafka
+      broker: kafka-1
+    fields_under_root: true
+
+output.elasticsearch:
+  hosts: ["http://10.3.0.12:9200"]

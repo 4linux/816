@@ -1,0 +1,41 @@
+pipeline {
+  agent any
+
+  parameters {
+    string(name: 'IMAGE_TAG', defaultValue: 'latest', description: 'Tag das imagens (ex: abcdef1)')
+    string(name: 'GHCR_USER', defaultValue: '', description: 'Opcional: usuario/org do GHCR (ex: seu_user). Deixe vazio se nao precisar.')
+  }
+
+  environment {
+    // Se você cadastrar no Jenkins uma credential "Secret text" com id ghcr_pat:
+    // GHCR_PAT = credentials('ghcr_pat')
+    // (Se não cadastrar, deixa comentado e faz login manual no host)
+  }
+
+  stages {
+    stage('Checkout') {
+      steps {
+        checkout scm
+      }
+    }
+
+    stage('Optional GHCR Login') {
+      steps {
+        sh '''
+          set -e
+          echo "[INFO] Se voce precisa de login no GHCR, faca via credencial no Jenkins (ghcr_pat) ou logue no host."
+          echo "[INFO] Pulando login automatico por padrao (lab)."
+        '''
+      }
+    }
+
+    stage('Deploy with Ansible') {
+      steps {
+        sh '''
+          set -e
+          ansible-playbook -i localhost, -c local ansible/deploy.yml -e image_tag=${IMAGE_TAG}
+        '''
+      }
+    }
+  }
+}

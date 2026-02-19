@@ -1,0 +1,33 @@
+[Unit]
+Description=Apache Kafka (KRaft)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=USER
+Group=USER
+
+# Caminho do config
+Environment="KAFKA_CFG=/etc/kafka/server.properties"
+
+# Garante que o process principal fique em foreground para o systemd gerenciar
+ExecStart=/opt/kafka/bin/kafka-server-start.sh $KAFKA_CFG
+
+# Stop correto com systemd (sem script externo)
+ExecStop=/bin/kill -TERM $MAINPID
+SuccessExitStatus=143
+
+Restart=on-failure
+RestartSec=5
+
+# Limites e boas práticas
+LimitNOFILE=100000
+TimeoutStopSec=120
+
+# Logs ficam no journal (systemctl status / journalctl -u kafka)
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

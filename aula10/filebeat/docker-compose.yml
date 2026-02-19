@@ -1,0 +1,14 @@
+services:
+  filebeat-kafka:
+    image: docker.elastic.co/beats/filebeat:8.12.2
+    container_name: filebeat-kafka
+    user: root
+    command: ["filebeat", "-e", "--strict.perms=false"]
+    volumes:
+      - ./filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
+      - /opt/kafka/logs:/opt/kafka/logs:ro
+      - filebeat-data:/usr/share/filebeat/data
+    restart: unless-stopped
+
+volumes:
+  filebeat-data:

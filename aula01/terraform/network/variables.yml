@@ -1,0 +1,74 @@
+# ===== PROJETOS (substitua pelos SEUS IDs) =====
+project_kafka:         "PROJECT_ID"
+project_integrations:  "PROJECT_INTEGRATIONS_ID"
+project_observability: "PROJECT_OBSERVABILITY_ID"
+
+# ===== REGIÃO/ZONA =====
+region: "us-central1"
+zone:   "us-central1-c"
+
+# ===== REDES/SUBREDES =====
+# Projeto 1 — My First Project
+kafka_network_name: "kafka-network"
+kafka_subnet_name:  "kafka-subnet"
+kafka_subnet_cidr:  "10.1.0.0/24"
+
+# Projeto 2 — Integrations
+integrations_network_name: "integrations-network"
+integrations_subnet_name:  "integrations-subnet"
+integrations_subnet_cidr:  "10.2.0.0/24"
+
+# Projeto 3 — Observability
+observability_network_name: "observability-network"
+observability_subnet_name:  "observability-subnet"
+observability_subnet_cidr:  "10.3.0.0/24"
+
+# ===== FIREWALL (apenas SSH/ICMP neste momento) =====
+# SSH via IAP (recomendado) — se não for usar IAP, você pode remover a regra no main.tf
+ssh_iap_source_ranges:
+  - "35.235.240.0/20"
+
+# ===== FIREWALL - PAINEIS (EXTERNO) =====
+# Expor painéis para 0.0.0.0/0 (lab). Atenção: risco aceito pelo contexto do curso.
+expose_dashboards_to_internet: true
+external_source_ranges:
+  - "0.0.0.0/0"
+
+# Portas externas (painéis via navegador)
+external_ports:
+  prometheus: "9090"
+  grafana:    "3000"
+  kibana:     "5601"
+  jenkins:    "8080"
+  akhq:       "8081"
+
+# IP interno do metric-server para restringir scrapes (exporters)
+metric_server_ip: "10.3.0.11"
+
+# Portas internas (lab)
+internal_ports:
+  kafka_plaintext:  "9092"
+  kafka_tls:        "9093"
+  kraft_controller: "9094"
+
+  zookeeper_client: "2181"
+  zookeeper_peer:   "2888"
+  zookeeper_elect:  "3888"
+
+  mysql:     "3306"
+  postgres:  "5432"
+  mongodb:   "27017"
+
+  connect:   "8083"
+  ksqldb:    "8088"
+
+  node_exporter: "9100"
+  jmx_exporter:  "9404"
+
+  elastic_http:  "9200"
+  elastic_trans: "9300"
+
+  jenkins_agents: "50000"
+
+# Habilitar Jenkins agents? (se não usar, deixa false e não abre 50000)
+enable_jenkins_agents: false

@@ -1,0 +1,11 @@
+services:
+  schema-registry:
+    image: confluentinc/cp-schema-registry:7.6.0
+    container_name: schema-registry
+    ports:
+      - "8085:8085"
+    environment:
+      - SCHEMA_REGISTRY_HOST_NAME=schema-registry
+      - SCHEMA_REGISTRY_LISTENERS=http://0.0.0.0:8085
+      - SCHEMA_REGISTRY_KAFKASTORE_BOOTSTRAP_SERVERS=10.1.0.11:9092,10.1.0.12:9092,10.1.0.13:9092
+    restart: unless-stopped

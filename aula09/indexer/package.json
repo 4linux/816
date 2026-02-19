@@ -1,0 +1,9 @@
+{
+  "name": "kafka-es-indexer",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "kafkajs": "^2.2.4",
+    "@elastic/elasticsearch": "^8.13.0"
+  }
+}

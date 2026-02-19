@@ -1,0 +1,141 @@
+# ===== PROJETOS (substitua pelos SEUS IDs) =====
+project_kafka:         "PROJECT_ID"
+project_integrations:  "PROJECT_INTEGRATIONS_ID"
+project_observability: "PROJECT_OBSERVABILITY_ID"
+
+# ===== REGIÃO/ZONA =====
+region: "us-central1"
+zone: "us-central1-c"
+
+# ===== REDES/SUBREDES JÁ EXISTENTES =====
+kafka_network_name: "kafka-network"
+kafka_subnet_name: "kafka-subnet"
+
+integrations_network_name: "integrations-network"
+integrations_subnet_name: "integrations-subnet"
+
+observability_network_name: "observability-network"
+observability_subnet_name: "observability-subnet"
+
+# ===== IMAGEM BASE =====
+image_project: "ubuntu-os-cloud"
+image_family: "ubuntu-2204-lts"
+
+# ===== STARTUP SCRIPT (opcional) =====
+# Se preferir instalar tudo via Ansible depois, deixe vazio: startup_script: ""
+startup_script: |
+  #!/bin/bash
+  set -e
+  apt-get update -y
+  apt-get install -y ca-certificates curl gnupg git jq unzip
+  mkdir -p /etc/apt/keyrings
+  curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+  echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | tee /etc/apt/sources.list.d/docker.list > /dev/null
+  apt-get update -y
+  apt-get install docker-ce docker-ce-cli containerd.io docker-compose-plugin -y
+  systemctl enable --now docker
+  usermod -aG docker ubuntu || true
+
+# ===== VMs =====
+# disk_gb = boot disk (SO)
+# data_disk_gb = disco extra para dados (Kafka logs, Elastic indices, Prom TSDB, DB storage)
+# data_disk_type: pd-balanced (bom para lab)
+# public_ip: true => cria NAT IP público na VM (sem NAT). Se quiser tudo privado, aí precisa Cloud NAT depois.
+vms:
+  # Projeto 1 — My First Project (Core Kafka + Acesso)
+  devops-hub:
+    project: "kafka"
+    machine_type: "e2-standard-2"
+    disk_gb: 30
+    ip: "10.1.0.10"
+    public_ip: true
+    tags: ["bastion", "ci", "lb"]
+    labels: { role: "bastion", course: "kafka" }
+
+  kafka-1:
+    project: "kafka"
+    machine_type: "e2-standard-2"
+    disk_gb: 30
+    data_disk_gb: 40
+    data_disk_type: "pd-balanced"
+    ip: "10.1.0.11"
+    public_ip: true
+    tags: ["kafka"]
+    labels: { role: "kafka", course: "kafka" }
+
+  kafka-2:
+    project: "kafka"
+    machine_type: "e2-standard-2"
+    disk_gb: 30
+    data_disk_gb: 40
+    data_disk_type: "pd-balanced"
+    ip: "10.1.0.12"
+    public_ip: true
+    tags: ["kafka"]
+    labels: { role: "kafka", course: "kafka" }
+
+  kafka-3:
+    project: "kafka"
+    machine_type: "e2-standard-2"
+    disk_gb: 30
+    data_disk_gb: 40
+    data_disk_type: "pd-balanced"
+    ip: "10.1.0.13"
+    public_ip: true
+    tags: ["kafka"]
+    labels: { role: "kafka", course: "kafka" }
+
+  # Projeto 2 — Integrations
+  streaming-platform:
+    project: "integrations"
+    machine_type: "e2-standard-4"
+    disk_gb: 50
+    data_disk_gb: 50
+    data_disk_type: "pd-balanced"
+    ip: "10.2.0.11"
+    public_ip: true
+    tags: ["platform", "kafka-ui"]
+    labels: { role: "platform", course: "kafka" }
+
+  databases:
+    project: "integrations"
+    machine_type: "e2-standard-2"
+    disk_gb: 30
+    data_disk_gb: 70
+    data_disk_type: "pd-balanced"
+    ip: "10.2.0.12"
+    public_ip: true
+    tags: ["databases"]
+    labels: { role: "databases", course: "kafka" }
+
+  bigdata-hub:
+    project: "integrations"
+    machine_type: "e2-standard-2"
+    disk_gb: 50
+    ip: "10.2.0.13"
+    public_ip: true
+    tags: ["bigdata"]
+    labels: { role: "bigdata", course: "kafka" }
+
+  # Projeto 3 — Observability
+  metric-server:
+    project: "observability"
+    machine_type: "e2-standard-4"
+    disk_gb: 30
+    data_disk_gb: 50
+    data_disk_type: "pd-balanced"
+    ip: "10.3.0.11"
+    public_ip: true
+    tags: ["metrics"]
+    labels: { role: "metrics", course: "kafka" }
+
+  log-server:
+    project: "observability"
+    machine_type: "e2-standard-4"
+    disk_gb: 30
+    data_disk_gb: 100
+    data_disk_type: "pd-balanced"
+    ip: "10.3.0.12"
+    public_ip: true
+    tags: ["logs"]
+    labels: { role: "logs", course: "kafka" }

@@ -1,0 +1,39 @@
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.13.4
+    container_name: es
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+    ports:
+      - "9200:9200"
+    restart: unless-stopped
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.13.4
+    container_name: kibana
+    environment:
+      - ELASTICSEARCH_HOSTS=http://es:9200
+    ports:
+      - "5601:5601"
+    depends_on:
+      - elasticsearch
+    restart: unless-stopped
+
+  es-indexer:
+    image: node:20-alpine
+    container_name: es-indexer
+    working_dir: /app
+    volumes:
+      - "../indexer:/app"
+    command: ["sh","-lc","npm i && node indexer.js"]
+    environment:
+      - KAFKA_BOOTSTRAP_SERVERS=10.1.0.11:9092,10.1.0.12:9092,10.1.0.13:9092
+      - TOPIC=orders.enriched.v1
+      - GROUP_ID=es-indexer-v1
+      - ES_URL=http://es:9200
+      - ES_INDEX=orders-enriched-v1
+    depends_on:
+      - elasticsearch
+    restart: unless-stopped
