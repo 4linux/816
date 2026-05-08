@@ -1,0 +1,100 @@
+1. Na visão da aula, o papel principal dos logs na administração Linux é:
+
+A) Substituir comandos de diagnóstico como systemctl e ps.
+B) Registrar eventos do sistema, serviços e aplicações para apoiar troubleshooting, auditoria e investigação.
+C) Armazenar apenas erros críticos do kernel.
+D) Impedir que serviços falhem silenciosamente.
+E) Reiniciar automaticamente aplicações com problema.
+
+Alternativa correta: B
+
+2. Sobre o diretório /var/log, é correto afirmar que:
+
+A) Ele concentra muitos logs tradicionais do sistema, mas sua estrutura pode variar conforme a distribuição.
+B) Ele existe apenas em distribuições Ubuntu.
+C) Ele armazena somente logs de aplicações web.
+D) Ele substitui completamente o journal do systemd.
+E) Ele contém apenas arquivos temporários apagados a cada boot.
+
+Alternativa correta: A
+
+3. A diferença entre logs comuns e logs rotacionados comprimidos é que:
+
+A) Logs comprimidos não podem mais ser investigados.
+B) Logs rotacionados comprimidos são versões antigas, normalmente compactadas, que ainda podem ser consultadas com ferramentas como zgrep, zless e zcat.
+C) Logs comuns sempre contêm erros, enquanto logs comprimidos contêm apenas acessos.
+D) Logs rotacionados são usados apenas pelo kernel.
+E) Logs comprimidos precisam obrigatoriamente ser extraídos antes de qualquer leitura.
+
+Alternativa correta: B
+
+4. Comandos como last, lastlog e w são úteis porque:
+
+A) Mostram histórico de sessões, último login de contas e usuários conectados no momento.
+B) Exibem apenas mensagens do kernel.
+C) Criam novos usuários automaticamente quando há login.
+D) Substituem os arquivos de autenticação do sistema.
+E) Mostram somente falhas de senha via SSH.
+
+Alternativa correta: A
+
+5. Mensagens do kernel são especialmente relevantes quando o problema envolve:
+
+A) Apenas edição de arquivos de texto.
+B) Boot, disco, drivers, hardware ou eventos de baixo nível do sistema.
+C) Criação de usuários comuns.
+D) Configuração de aliases no shell.
+E) Exclusivamente logs de aplicações Python.
+
+Alternativa correta: B
+
+6. No Linux moderno com systemd, o journalctl é usado principalmente para:
+
+A) Editar arquivos de configuração de serviços.
+B) Consultar logs centralizados pelo journal, permitindo filtros por boot, tempo, prioridade, unit, PID e conteúdo.
+C) Criar regras de firewall automaticamente.
+D) Compactar arquivos antigos de log.
+E) Substituir o gerenciador de pacotes da distribuição.
+
+Alternativa correta: B
+
+7. A vantagem de filtrar logs por tempo, prioridade ou unit é:
+
+A) Apagar mensagens antigas automaticamente.
+B) Reduzir ruído e focar em eventos relevantes para uma investigação específica.
+C) Garantir que todos os serviços estejam ativos.
+D) Transformar mensagens informativas em erros.
+E) Impedir que novos logs sejam gerados.
+
+Alternativa correta: B
+
+8. Na aula, a aplicação app703 gera logs visíveis no journal porque:
+
+A) Toda aplicação Python escreve automaticamente em /var/log/auth.log.
+B) Como ela roda via systemd, mensagens escritas na saída padrão podem ser capturadas pelo journal da unit.
+C) O NGINX copia todos os logs da aplicação para o journal.
+D) O logrotate envia logs novos diretamente para o journalctl.
+E) O Goose transforma requisições HTTP em logs do sistema.
+
+Alternativa correta: B
+
+9. Sobre rsyslog e logger, é correto afirmar que:
+
+A) O rsyslog serve apenas para apagar logs antigos, enquanto o logger reinicia serviços.
+B) O rsyslog pode receber, organizar e gravar mensagens de log, enquanto o logger permite gerar eventos controlados para teste.
+C) O logger substitui o journal em sistemas com systemd.
+D) O rsyslog funciona apenas com logs de autenticação SSH.
+E) Ambos são usados somente para compactar arquivos em /var/log.
+
+Alternativa correta: B
+
+10. O objetivo principal do logrotate é:
+
+A) Criar logs de aplicação em tempo real.
+B) Controlar o crescimento dos arquivos de log por meio de rotação, retenção, compressão e recriação ou continuidade dos arquivos.
+C) Mostrar usuários conectados no sistema.
+D) Consultar mensagens do kernel por boot.
+E) Substituir ferramentas como grep, tail e less.
+
+Alternativa correta: B
+

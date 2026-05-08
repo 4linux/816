@@ -1,0 +1,100 @@
+1. Na visão da aula, o papel principal de um gerenciador de pacotes no Linux é:
+
+A) Substituir completamente o sistema operacional.
+B) Instalar, atualizar, remover e consultar softwares de forma controlada e rastreável.
+C) Criar usuários e grupos automaticamente.
+D) Gerenciar apenas arquivos de log do sistema.
+E) Evitar o uso de repositórios externos ou oficiais.
+
+Alternativa correta: B
+
+2. Um pacote pode ser entendido como:
+
+A) Uma unidade de software distribuída pelo sistema.
+B) Um diretório temporário criado durante o boot.
+C) Um usuário especial usado para instalar programas.
+D) Um tipo de conexão SSH entre servidores.
+E) Um arquivo obrigatório dentro de /etc/apt.
+
+Alternativa correta: A
+
+3. No contexto da aula, repositórios são importantes porque:
+
+A) Guardam apenas arquivos pessoais dos usuários.
+B) Substituem a necessidade de dependências.
+C) São origens organizadas de pacotes, usadas pelo gerenciador para buscar softwares e atualizações.
+D) Servem apenas para armazenar logs de instalação.
+E) São criados automaticamente sempre que um comando falha.
+
+Alternativa correta: C
+
+4. A diferença principal entre ferramentas de alto nível e ferramentas de base é que:
+
+A) Ferramentas de base resolvem dependências melhor que ferramentas de alto nível.
+B) Ferramentas de alto nível, como APT e DNF, são usadas no dia a dia e resolvem dependências; ferramentas de base, como DPKG e RPM, são mais voltadas à inspeção e casos específicos.
+C) Ferramentas de alto nível funcionam apenas sem internet.
+D) Ferramentas de base substituem completamente os repositórios.
+E) Não existe diferença entre elas na administração Linux.
+
+Alternativa correta: B
+
+5. Na aula, a instância de aplicações (sysadmin-web-server) usa principalmente:
+
+A) Oracle Linux, DNF e pacotes .rpm.
+B) Ubuntu Server, APT e pacotes .deb.
+C) Fedora, RPM e pacotes .tar.gz.
+D) Debian, DNF e pacotes .rpm.
+E) Ubuntu Server, RPM e pacotes .rpm.
+
+Alternativa correta: B
+
+6. Na aula, a instância de operações (sysadmin-ops-server) usa principalmente:
+
+A) Ubuntu Server com APT e DPKG.
+B) Debian com pacotes .deb.
+C) Oracle Linux com DNF e RPM.
+D) Alpine Linux com APK.
+E) Fedora com APT e DPKG.
+
+Alternativa correta: C
+
+7. A resolução automática de dependências significa que:
+
+A) O sistema remove todos os pacotes antigos antes de qualquer instalação.
+B) O gerenciador pode instalar bibliotecas, runtimes e pacotes auxiliares necessários para o software principal funcionar.
+C) O administrador não precisa mais revisar o que será instalado.
+D) O pacote sempre será compilado localmente antes da instalação.
+E) O gerenciador ignora conflitos de versão para acelerar a instalação.
+
+Alternativa correta: B
+
+8. Segundo a aula, antes de confirmar uma instalação de pacote, é importante ler o resumo porque:
+
+A) Ele mostra apenas o tempo estimado de download.
+B) Ele confirma automaticamente que o pacote é seguro em qualquer cenário.
+C) Ele permite entender o que será instalado, quais dependências serão adicionadas, de onde o pacote virá e qual impacto pode haver no sistema.
+D) Ele substitui a necessidade de consultar repositórios.
+E) Ele impede qualquer erro de instalação.
+
+Alternativa correta: C
+
+9. Sobre compilação manual de software em ambientes Linux, a aula orienta que:
+
+A) Deve ser sempre a primeira opção em produção.
+B) Deve substituir os repositórios oficiais sempre que possível.
+C) É recomendada para qualquer pacote pequeno.
+D) Deve ser usada com critério, apenas quando houver motivo técnico claro.
+E) Elimina problemas de atualização, rastreabilidade e remoção.
+
+Alternativa correta: D
+
+10. No troubleshooting de instalação de pacotes, a postura recomendada pela aula é:
+
+A) Repetir o mesmo comando até funcionar.
+B) Ignorar mensagens de erro e tentar instalar outro pacote aleatório.
+C) Ler a mensagem de erro, identificar se o problema envolve nome, repositório, dependência, lock ou disponibilidade, e só então investigar.
+D) Remover todos os repositórios antes de tentar novamente.
+E) Compilar manualmente qualquer software que falhe na instalação.
+
+Alternativa correta: C
+

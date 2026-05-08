@@ -1,0 +1,100 @@
+1. Na visão da aula, o objetivo principal de dominar editores de texto no Linux é:
+
+A) Substituir todos os comandos do terminal por interfaces gráficas.
+B) Editar configurações, revisar arquivos e preparar o ambiente de trabalho com mais segurança e produtividade.
+C) Evitar o uso de arquivos de configuração no sistema.
+D) Criar apenas documentos de texto sem relação com administração.
+E) Impedir alterações manuais em serviços Linux.
+
+Alternativa correta: B
+
+2. A diferença principal entre nano e vim é que:
+
+A) O nano é modal, enquanto o vim sempre edita diretamente o texto.
+B) O nano é simples e direto, enquanto o vim é mais poderoso e trabalha com modos de operação.
+C) O vim só serve para visualizar arquivos, não para editar.
+D) O nano é usado apenas para arquivos de log.
+E) Ambos funcionam exatamente da mesma forma.
+
+Alternativa correta: B
+
+3. No contexto da aula, o nano é mais indicado quando o administrador precisa:
+
+A) Fazer uma edição rápida e simples em um arquivo.
+B) Comparar visualmente duas versões de configuração.
+C) Criar funções permanentes no shell automaticamente.
+D) Alterar permissões de arquivos do sistema.
+E) Executar comandos em segundo plano.
+
+Alternativa correta: A
+
+4. O vim é considerado um editor modal porque:
+
+A) Só pode ser usado por meio de menus gráficos.
+B) Possui modos diferentes, como modo de comandos e modo de edição.
+C) Abre sempre dois arquivos ao mesmo tempo.
+D) Só funciona para arquivos de configuração do sistema.
+E) Depende obrigatoriamente de conexão com a internet.
+
+Alternativa correta: B
+
+5. No vim, o modo de comandos serve principalmente para:
+
+A) Digitar texto livremente dentro do arquivo.
+B) Executar ações como navegar, buscar, copiar, apagar, salvar e sair.
+C) Instalar plugins automaticamente.
+D) Exportar variáveis de ambiente.
+E) Recarregar o arquivo ~/.bashrc.
+
+Alternativa correta: B
+
+6. O arquivo ~/.vimrc é usado para:
+
+A) Guardar backups automáticos de todos os arquivos editados.
+B) Definir preferências pessoais do editor vim, como numeração, sintaxe e indentação.
+C) Substituir o arquivo ~/.bashrc.
+D) Armazenar variáveis exportadas do sistema operacional inteiro.
+E) Comparar arquivos em formato unificado.
+
+Alternativa correta: B
+
+7. Em uma edição segura de arquivos de configuração, a prática mais adequada é:
+
+A) Alterar diretamente o arquivo e reiniciar o serviço sem validação.
+B) Fazer backup, editar com cuidado, comparar antes/depois e validar antes de recarregar ou reiniciar o serviço.
+C) Apagar o arquivo original e criar outro do zero.
+D) Usar apenas o cat para modificar configurações sensíveis.
+E) Evitar qualquer comparação para não confundir as alterações.
+
+Alternativa correta: B
+
+8. A principal finalidade do diff -u na administração Linux é:
+
+A) Editar arquivos em modo interativo.
+B) Mostrar diferenças entre arquivos em formato unificado, facilitando a revisão de mudanças.
+C) Criar variáveis locais no shell.
+D) Recarregar configurações do terminal.
+E) Exibir apenas o tamanho dos arquivos comparados.
+
+Alternativa correta: B
+
+9. Sobre variáveis locais e variáveis de ambiente no shell, é correto afirmar que:
+
+A) Variáveis locais ficam disponíveis automaticamente para todos os processos filhos.
+B) Variáveis de ambiente são aquelas exportadas para ficarem disponíveis a comandos e processos filhos.
+C) Variáveis locais só podem ser criadas pelo usuário root.
+D) Variáveis de ambiente não podem ser removidas.
+E) Não existe diferença entre variável local e variável de ambiente.
+
+Alternativa correta: B
+
+10. O arquivo ~/.bashrc é usado principalmente para:
+
+A) Armazenar exclusivamente logs de comandos executados.
+B) Definir personalizações do shell do usuário, como aliases, funções, variáveis e ajustes de prompt.
+C) Configurar apenas o editor vim.
+D) Substituir todos os arquivos de configuração do sistema.
+E) Controlar regras de firewall da instância Linux.
+
+Alternativa correta: B
+

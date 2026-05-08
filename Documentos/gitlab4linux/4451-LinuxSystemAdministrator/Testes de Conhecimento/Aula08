@@ -1,0 +1,100 @@
+1. Na visão da aula, o objetivo principal ao estudar processos e recursos no Linux é:
+
+A) Matar processos rapidamente sempre que o sistema parecer lento.
+B) Observar o que está rodando, interpretar consumo, relacionar serviços, processos e portas, e só então agir.
+C) Substituir o systemd por comandos manuais de inicialização.
+D) Evitar o uso de ferramentas como ps, top e vmstat.
+E) Garantir que todos os processos usem a mesma quantidade de CPU e memória.
+
+Alternativa correta: B
+
+2. No Linux, um processo pode ser definido como:
+
+A) Um arquivo de configuração armazenado em /etc.
+B) Um programa em execução acompanhado pelo kernel.
+C) Uma porta TCP aberta por uma aplicação.
+D) Um usuário especial criado para executar serviços.
+E) Um pacote instalado pelo gerenciador do sistema.
+
+Alternativa correta: B
+
+3. Sobre PID e PPID, é correto afirmar que:
+
+A) PID identifica o processo, enquanto PPID identifica o processo pai.
+B) PID identifica o usuário, enquanto PPID identifica o grupo principal.
+C) PID representa a porta de rede, enquanto PPID representa o protocolo.
+D) PID e PPID são usados apenas por serviços do systemd.
+E) PID e PPID indicam somente consumo de CPU e memória.
+
+Alternativa correta: A
+
+4. Na leitura de estados de processos, a alternativa correta é:
+
+A) R indica processo zombie.
+B) S indica processo em execução obrigatória na CPU.
+C) D indica espera ininterrupta, geralmente relacionada a I/O.
+D) T indica processo finalizado e recolhido pelo pai.
+E) Z indica processo pausado por prioridade baixa.
+
+Alternativa correta: C
+
+5. O diretório /proc é importante porque:
+
+A) Armazena apenas arquivos permanentes de configuração do sistema.
+B) Expõe informações do kernel e dos processos por meio de um pseudo sistema de arquivos.
+C) Substitui o uso de usuários e grupos no Linux.
+D) Guarda os pacotes instalados pelo APT ou DNF.
+E) É usado somente para logs de aplicações web.
+
+Alternativa correta: B
+
+6. A diferença principal entre ps, pstree, pgrep e pidof é que:
+
+A) Todos mostram exatamente a mesma saída, apenas em formatos diferentes.
+B) ps mostra detalhes dos processos, pstree exibe hierarquia, pgrep localiza por padrão e pidof retorna PID por nome.
+C) ps monitora em tempo real, enquanto os outros só alteram prioridade.
+D) pstree serve apenas para encerrar processos filhos.
+E) pgrep e pidof são usados somente para serviços com porta aberta.
+
+Alternativa correta: B
+
+7. Para troubleshooting, relacionar serviço, processo e porta significa:
+
+A) Confirmar que todo serviço precisa abrir uma porta pública.
+B) Entender qual unit gerencia a aplicação, qual processo está executando e qual porta está sendo usada.
+C) Reiniciar todos os serviços sempre que uma porta aparecer ocupada.
+D) Usar apenas o nome da porta para descobrir o consumo de memória.
+E) Tratar processo, serviço e porta como o mesmo objeto.
+
+Alternativa correta: B
+
+8. Sobre sinais no Linux, a alternativa correta é:
+
+A) SIGKILL deve ser sempre a primeira opção para encerrar processos.
+B) SIGTERM pede encerramento normal, enquanto SIGKILL força o encerramento.
+C) SIGSTOP encerra definitivamente o processo.
+D) SIGCONT remove o processo da tabela de processos.
+E) SIGINT é usado apenas para aumentar prioridade.
+
+Alternativa correta: B
+
+9. Sobre nice e renice, é correto afirmar que:
+
+A) Ambos servem para alterar o dono de arquivos e diretórios.
+B) nice inicia um processo com prioridade ajustada, enquanto renice altera a prioridade de um processo já em execução.
+C) Valores maiores de niceness aumentam a prioridade do processo.
+D) Apenas processos do systemd possuem valor de niceness.
+E) A coluna NI indica o número da porta usada pelo processo.
+
+Alternativa correta: B
+
+10. Na postura de troubleshooting recomendada pela aula, diante de lentidão ou consumo anormal, o administrador deve:
+
+A) Usar kill -9 imediatamente no processo com maior consumo.
+B) Observar CPU, memória, carga, swap, estado dos processos, serviço e porta antes de concluir a causa.
+C) Reiniciar a VM antes de consultar qualquer evidência.
+D) Ignorar processos em estado D ou Z, pois são sempre normais.
+E) Usar o Goose para decidir a correção sem validar manualmente no sistema.
+
+Alternativa correta: B
+

@@ -1,0 +1,100 @@
+1. Na visão da aula, o papel principal do systemd no Linux moderno é:
+
+A) Substituir o kernel durante o boot.
+B) Gerenciar serviços, targets, mounts, sockets, timers e outras units após assumir como PID 1.
+C) Criar automaticamente todas as aplicações do servidor.
+D) Gerenciar apenas usuários e permissões do sistema.
+E) Substituir o SSH como forma de acesso remoto.
+
+Alternativa correta: B
+
+2. Durante a inicialização do Linux, o systemd como PID 1 significa que:
+
+A) Ele é o primeiro processo do espaço de usuário e passa a coordenar a inicialização dos demais componentes.
+B) Ele é sempre o único processo em execução no sistema.
+C) Ele representa a primeira interface de rede configurada.
+D) Ele substitui todos os comandos administrativos do Linux.
+E) Ele indica que o sistema está obrigatoriamente em modo gráfico.
+
+Alternativa correta: A
+
+3. No systemd, uma unit pode ser entendida como:
+
+A) Um arquivo de log gerado por serviços em falha.
+B) Uma unidade de configuração ou gerenciamento usada para representar serviços, targets, mounts, sockets, timers e outros recursos.
+C) Um usuário especial criado para executar aplicações.
+D) Uma porta TCP aberta por padrão no sistema.
+E) Um pacote instalado exclusivamente pelo gerenciador de pacotes.
+
+Alternativa correta: B
+
+4. A diferença principal entre service e target no systemd é que:
+
+A) service representa um serviço gerenciado, enquanto target agrupa units para formar um estado ou modo do sistema.
+B) target é sempre um processo em execução, enquanto service é apenas um arquivo de texto.
+C) service substitui o kernel, enquanto target substitui o shell.
+D) Ambos têm exatamente a mesma função e são nomes diferentes para o mesmo recurso.
+E) target serve apenas para configurar portas de rede.
+
+Alternativa correta: A
+
+5. Sobre estados de serviços no systemd, é correto afirmar que:
+
+A) active (running) indica serviço parado com erro.
+B) inactive (dead) indica que o serviço está em execução normal.
+C) failed indica que o serviço tentou iniciar ou executar e encontrou falha.
+D) activating significa que o serviço foi bloqueado com mask.
+E) deactivating significa que o serviço está habilitado no boot.
+
+Alternativa correta: C
+
+6. A diferença entre um serviço estar enabled e estar active é que:
+
+A) enabled indica execução agora, enquanto active indica inicialização no boot.
+B) enabled indica que o serviço está configurado para subir no boot, enquanto active indica o estado atual de execução.
+C) Um serviço enabled nunca pode estar parado.
+D) Um serviço active sempre está habilitado para iniciar no boot.
+E) Os dois estados significam exatamente a mesma coisa.
+
+Alternativa correta: B
+
+7. Na relação entre serviço, processo e porta, a alternativa correta é:
+
+A) Serviço é a definição gerenciada pelo systemd, processo é a execução real e porta é o ponto de escuta de rede usado pela aplicação.
+B) Serviço, processo e porta são sempre o mesmo objeto no Linux.
+C) Porta é o arquivo de configuração principal da unit.
+D) Processo é apenas o nome do serviço no boot.
+E) Serviço só existe quando há uma porta pública aberta.
+
+Alternativa correta: A
+
+8. A prática recomendada ao criar services próprios no laboratório é:
+
+A) Editar diretamente units fornecidas por pacotes em /lib/systemd/system ou /usr/lib/systemd/system.
+B) Criar units locais em /etc/systemd/system e evitar alterar diretamente units de pacotes.
+C) Criar todas as units dentro do diretório pessoal do usuário.
+D) Registrar serviços apenas como scripts manuais sem gerenciamento pelo systemd.
+E) Usar somente arquivos temporários em /tmp para definir serviços persistentes.
+
+Alternativa correta: B
+
+9. O uso de systemctl edit para overrides é recomendado porque:
+
+A) Apaga a unit original e cria uma nova sem histórico.
+B) Permite aplicar customizações locais sem editar diretamente o arquivo principal da unit.
+C) Remove a necessidade de reiniciar ou recarregar o systemd após mudanças.
+D) Bloqueia automaticamente o serviço contra qualquer inicialização.
+E) Serve apenas para alterar permissões de arquivos executáveis.
+
+Alternativa correta: B
+
+10. No troubleshooting de serviços com systemd, a postura recomendada pela aula é:
+
+A) Reiniciar o serviço repetidamente até funcionar.
+B) Ler status, consultar propriedades, revisar a unit, analisar logs com journalctl e validar processo, porta e resposta da aplicação.
+C) Apagar a unit sempre que o serviço entrar em failed.
+D) Usar mask em todos os serviços com erro para evitar novas falhas.
+E) Ignorar logs e focar apenas no código de retorno do último comando.
+
+Alternativa correta: B
+

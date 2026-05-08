@@ -1,0 +1,100 @@
+1. Na visão da aula, cloud computing aplicada à administração Linux significa principalmente:
+
+A) Usar apenas servidores físicos com acesso remoto.
+B) Consumir computação, armazenamento e rede sob demanda, sem manter o hardware físico diretamente.
+C) Substituir completamente o sistema operacional Linux por serviços gerenciados.
+D) Evitar qualquer configuração de rede ou segurança.
+E) Usar somente aplicações SaaS no navegador.
+
+Alternativa correta: B
+
+2. No modelo de responsabilidade compartilhada em cloud, a cloud é responsável principalmente por:
+
+A) Configurar todos os usuários Linux dentro das VMs.
+B) Instalar e manter todos os serviços da aplicação.
+C) Proteger a infraestrutura da nuvem, enquanto o usuário cuida de identidade, rede, workloads e regras configuradas.
+D) Criar automaticamente todas as regras de firewall necessárias para qualquer aplicação.
+E) Garantir que nenhuma instância gere custo.
+
+Alternativa correta: C
+
+3. No contexto do curso, o modelo IaaS é o mais importante porque:
+
+A) Entrega uma aplicação pronta ao usuário final.
+B) Elimina a necessidade de administrar sistema operacional.
+C) Dá maior controle sobre instâncias, sistema operacional, rede, serviços e configurações.
+D) Serve apenas para hospedar bancos de dados gerenciados.
+E) Impede o uso de SSH e linha de comando.
+
+Alternativa correta: C
+
+4. A diferença teórica principal entre IaaS, PaaS e SaaS é que:
+
+A) IaaS oferece menos controle que SaaS.
+B) SaaS exige mais administração de infraestrutura que IaaS.
+C) PaaS é usado apenas para redes privadas.
+D) Quanto mais próximo de IaaS, maior o controle e a responsabilidade operacional; quanto mais próximo de SaaS, menor o controle direto sobre a infraestrutura.
+E) Os três modelos oferecem exatamente o mesmo nível de controle técnico.
+
+Alternativa correta: D
+
+5. Na GCP, a VPC é entendida como:
+
+A) Uma rede privada lógica global onde recursos podem se comunicar.
+B) Uma sub-rede regional usada apenas para armazenar discos.
+C) Um serviço exclusivo para autenticação de usuários.
+D) Uma máquina virtual usada como roteador manual.
+E) Um recurso criado apenas quando existe Kubernetes.
+
+Alternativa correta: A
+
+6. Sobre sub-redes na GCP, a alternativa correta é:
+
+A) A sub-rede é global e não possui região.
+B) A sub-rede define uma faixa de IP dentro de uma VPC e está associada a uma região.
+C) A sub-rede substitui a necessidade de regras de firewall.
+D) A sub-rede é usada apenas para conectar contas de faturamento.
+E) Toda sub-rede precisa obrigatoriamente ter IP público.
+
+Alternativa correta: B
+
+7. O Cloud Router é usado principalmente para:
+
+A) Funcionar como uma VM Linux responsável por rotear pacotes manualmente.
+B) Armazenar imagens de sistema operacional.
+C) Trocar e propagar rotas dinamicamente, especialmente com VPN, Interconnect e Cloud NAT.
+D) Criar usuários SSH dentro das instâncias.
+E) Substituir o Cloud Shell.
+
+Alternativa correta: C
+
+8. O Cloud NAT permite principalmente que:
+
+A) Instâncias sem IP público iniciem conexões de saída para a internet sem ficarem diretamente expostas para conexões de entrada.
+B) Qualquer usuário da internet acesse diretamente uma instância privada.
+C) A VPC deixe de precisar de sub-redes.
+D) O sistema operacional seja atualizado automaticamente sem rede.
+E) As instâncias percam seus IPs internos.
+
+Alternativa correta: A
+
+9. Sobre chaves SSH no acesso a instâncias Linux, é correto afirmar que:
+
+A) A chave privada deve ser cadastrada na GCP e compartilhada com todos os usuários.
+B) A chave pública fica protegida no computador do usuário e nunca pode ser compartilhada.
+C) A chave pública pode ser cadastrada na GCP ou na instância, enquanto a chave privada deve permanecer protegida com o usuário.
+D) SSH funciona apenas com senha, não com chaves.
+E) A chave SSH serve somente para acessar o Console Web da GCP.
+
+Alternativa correta: C
+
+10. Na arquitetura da aula, o Goose e o Google AI Studio/Gemini API têm papéis diferentes porque:
+
+A) O Goose executa o modelo de IA localmente e dispensa qualquer serviço externo.
+B) O Google AI Studio substitui o terminal Linux da instância.
+C) O Goose atua como copiloto operacional no terminal, enquanto o Google AI Studio/Gemini API fornece o modelo externo de IA.
+D) A Gemini API é usada apenas para criar VPCs e sub-redes.
+E) O Goose serve apenas para abrir o navegador da GCP.
+
+Alternativa correta: C
+

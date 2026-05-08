@@ -1,0 +1,100 @@
+1. Na visão da aula, o objetivo principal ao estudar rede e acesso remoto no Linux é:
+
+A) Decorar comandos de rede sem interpretar os resultados.
+B) Diagnosticar conectividade com método, identificando IP, rota, porta, serviço, DNS, firewall e autenticação.
+C) Substituir o SSH por acesso direto pelo navegador da GCP.
+D) Evitar testes entre instâncias para reduzir tráfego interno.
+E) Usar apenas ping para validar qualquer problema de rede.
+
+Alternativa correta: B
+
+2. No laboratório, a instância de operações (sysadmin-ops-server) deve acessar a instância de aplicações (sysadmin-web-server) preferencialmente por:
+
+A) IP público.
+B) IP privado.
+C) Nome DNS externo obrigatório.
+D) Loopback 127.0.0.1.
+E) Porta aleatória definida pelo sistema.
+
+Alternativa correta: B
+
+3. A diferença principal entre IP privado e IP público na GCP é que:
+
+A) O IP privado é usado para comunicação interna na VPC, enquanto o IP público permite acesso externo quando configurado.
+B) O IP público só funciona entre instâncias da mesma VPC.
+C) O IP privado é usado exclusivamente para DNS.
+D) O IP público substitui a necessidade de regras de firewall.
+E) Ambos têm exatamente o mesmo papel operacional.
+
+Alternativa correta: A
+
+4. A sequência conceitual apresentada na aula para entender conectividade é:
+
+A) Serviço → aplicação → shell → usuário → senha.
+B) IP → rota → firewall → porta → serviço → aplicação.
+C) DNS → editor → pacote → processo → arquivo.
+D) SSH → usuário → grupo → permissão → disco.
+E) Loopback → log → terminal → variável → pacote.
+
+Alternativa correta: B
+
+5. Sobre ping, é correto afirmar que:
+
+A) Ele confirma que uma aplicação HTTP está funcionando corretamente.
+B) Ele testa conectividade básica por ICMP, mas não garante que uma porta ou serviço esteja disponível.
+C) Ele substitui testes com curl, nc e ss.
+D) Ele valida automaticamente autenticação SSH.
+E) Ele mostra qual processo está usando uma porta.
+
+Alternativa correta: B
+
+6. Na aula, a diferença prática entre ss, nc e curl é que:
+
+A) ss valida DNS, nc edita rotas e curl lista interfaces.
+B) ss mostra portas e sockets locais, nc testa porta remotamente e curl testa resposta em nível de aplicação.
+C) Todos testam exatamente a mesma camada da rede.
+D) nc mostra logs do serviço, enquanto curl mostra processos locais.
+E) ss só funciona para UDP e curl só funciona para SSH.
+
+Alternativa correta: B
+
+7. Se um host responde ao ping, mas a aplicação HTTP não abre, a conclusão correta é:
+
+A) A rede está totalmente funcional e o problema só pode ser DNS.
+B) O host está alcançável, mas ainda é necessário verificar porta, serviço, firewall e aplicação.
+C) O problema obrigatoriamente está no IP privado da instância.
+D) A aplicação está funcionando, mas o terminal não consegue mostrar a resposta.
+E) O SSH deve estar bloqueando o tráfego HTTP.
+
+Alternativa correta: B
+
+8. Sobre resolução de nomes, é correto afirmar que:
+
+A) Se o acesso por IP funciona, mas o acesso por nome falha, o problema pode estar relacionado a DNS.
+B) Se o DNS funciona, a porta da aplicação obrigatoriamente está aberta.
+C) host e dig servem para testar autenticação SSH.
+D) DNS substitui a necessidade de rotas e firewall.
+E) Um erro de DNS sempre indica que a aplicação está parada.
+
+Alternativa correta: A
+
+9. No acesso SSH endurecido pela aula, uma falha com Permission denied (publickey) indica principalmente:
+
+A) Que a rota até o host não existe.
+B) Que a porta 22 está necessariamente fechada.
+C) Que a conexão chegou ao SSH, mas houve falha de autenticação por chave, usuário ou regra de acesso.
+D) Que o IP privado da instância foi removido.
+E) Que o serviço HTTP da aplicação está fora do ar.
+
+Alternativa correta: C
+
+10. No troubleshooting de rede recomendado pela aula, a postura mais adequada é:
+
+A) Alterar firewall, serviço e DNS ao mesmo tempo para acelerar a correção.
+B) Seguir uma ordem lógica: interface, IP, rota, nome, porta, serviço, firewall e autenticação.
+C) Reiniciar as duas instâncias antes de coletar qualquer evidência.
+D) Concluir que “a rede caiu” sempre que uma aplicação não responde.
+E) Usar o Goose para substituir todos os testes manuais.
+
+Alternativa correta: B
+

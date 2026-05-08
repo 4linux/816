@@ -1,0 +1,101 @@
+
+peline {
+
+  agent any
+
+  stages {
+
+// Recomendação: Post-action por stage para validar cada etapa, pode ser somente o failure
+
+    stage('Correção Ortográfica') {
+      steps {
+      withCredentials([[$class: 'UsernamePasswordMultiBinding', credentialsId: 'harbor' , usernameVariable: 'AUTOBUILD_USER', passwordVariable: 'AUTOBUILD_PASSWD']])
+      {
+        echo 'corrigindo ortografia'
+        sh 'docker login -u $AUTOBUILD_USER -p $AUTOBUILD_PASSWD harbor.4linux.com.br'
+
+    //   sh '''
+    //    for arquivo in $(find . -name '*.md'); do 
+	//	echo "Validando - $arquivo"; 
+	//	docker container run -v $WORKSPACE:/modelo/ --rm harbor.4linux.com.br/corretor-ortografico/corretor-ortografico:latest /modelo/$arquivo; done 
+    //   '''
+      }
+      }
+    }
+
+    stage('Build PDF por capítulo'){
+		steps {
+			sh 'sleep 30'
+			sh 'echo "Gerando PDF por capítulos"'
+			sh 'docker container run -v $WORKSPACE/:/home/markdown/source --rm harbor.4linux.com.br/pandoc-builder/pandoc-builder:latest bash pandoc.sh output.pdf source/ --capitulos'
+		}
+    }
+
+// Esse exemplo de parallel pode ser utilizado para outros formatos como MOBI e HTML.
+
+    stage('Gerando PDF e EPUB'){
+      parallel {
+        stage('Build de PDF full'){
+          steps {
+            echo 'Criando PDF full'
+				sh '''
+					docker container run -v $WORKSPACE/:/home/markdown/source --rm harbor.4linux.com.br/pandoc-builder/pandoc-builder:latest bash pandoc.sh source/curso.pdf source/
+          		'''
+		  }
+        }
+
+        stage('Build do EPUB e Mobi'){
+          steps {
+            echo 'Criando versao EPUB e Mobi'
+				sh '''
+					docker container run -v $WORKSPACE/:/home/e-reader/source --rm harbor.4linux.com.br/pandoc-mobiepub/pandoc-mobiepub:latest bash /home/e-reader/e-reader.sh source/curso.epub /home/e-reader/source/
+				'''
+          }
+        }
+      }
+    }
+
+    stage('Publicação do conteudo'){
+      steps {
+        withCredentials([[$class: 'FileBinding', credentialsId: 'gcp-treinamento', variable: 'GOOGLE_APPLICATION_CREDENTIALS']]) {
+		sh '''
+			gcloud auth activate-service-account --key-file=$GOOGLE_APPLICATION_CREDENTIALS --project=treinamento
+			mkdir -p $JOB_NAME-apostilas/
+			for arquivo in $(find $WORKSPACE/ -not -path "$WORKSPACE/$JOB_NAME-apostilas/*" | grep -E ".epub|.pdf|.mobi") 
+			do
+			    cp -ar $arquivo $JOB_NAME-apostilas/
+	   	done 
+	   	gsutil cp -r $JOB_NAME-apostilas gs://apostilas_treinamento/
+		echo 'Arquivos enviados com sucesso';
+	'''
+	 
+      }
+    }
+  }
+}
+
+// Recomendação: Desenvolver a etapa de post-action com integração de email e rocketchat
+
+  post {
+    success{
+			withCredentials([sshUserPrivateKey(credentialsId: '70f26ceb-890a-4075-8ea9-cdf151fa90fc', keyFileVariable: 'SSH_KEY')]){
+				withEnv(["GIT_SSH_COMMAND=ssh -o StrictHostKeyChecking=no -i ${SSH_KEY}"]) {
+        	sh '''
+						git tag $BUILD_NUMBER HEAD
+						git push origin $BUILD_NUMBER
+					'''
+				}
+			}
+      echo "Material gerado com sucesso"
+    }
+    failure{
+      echo "Falhas ao gerar o material"
+    }
+    always {
+      echo "Material do curso "
+    }
+  }
+}
+
+
+

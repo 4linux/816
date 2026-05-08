@@ -1,0 +1,100 @@
+1. Na visão da aula, pesquisar ajuda local no Linux é importante porque:
+
+A) Substitui completamente a necessidade de praticar comandos.
+B) Permite consultar documentação, entender opções de comandos e resolver dúvidas diretamente no sistema.
+C) Serve apenas para instalar pacotes ausentes.
+D) É usado somente por administradores iniciantes.
+E) Evita que o usuário precise entender o funcionamento do shell.
+
+Alternativa correta: B
+
+2. A diferença principal entre help, man, whatis e apropos é que:
+
+A) Todos fazem exatamente a mesma consulta, apenas com nomes diferentes.
+B) help consulta comandos internos do shell, man mostra manuais completos, whatis exibe descrições curtas e apropos busca por palavra-chave.
+C) man serve apenas para comandos externos, enquanto apropos instala manuais ausentes.
+D) whatis altera o comportamento dos comandos e help busca arquivos no disco.
+E) apropos é usado somente para pesquisar logs do sistema.
+
+Alternativa correta: B
+
+3. No contexto da leitura de arquivos de texto, comandos como cat, head, tail, wc, nl e less são usados principalmente para:
+
+A) Criar usuários e alterar permissões.
+B) Ler, visualizar, contar linhas/palavras/caracteres e navegar por conteúdos de texto no terminal.
+C) Compactar arquivos grandes automaticamente.
+D) Monitorar consumo de CPU em tempo real.
+E) Substituir editores de texto gráficos em todas as situações.
+
+Alternativa correta: B
+
+4. O uso de tail -f é especialmente útil para:
+
+A) Apagar as últimas linhas de um arquivo.
+B) Acompanhar novas linhas adicionadas a um arquivo em tempo real, como logs de serviços.
+C) Ordenar arquivos de texto alfabeticamente.
+D) Procurar executáveis no PATH.
+E) Comparar dois arquivos linha por linha.
+
+Alternativa correta: B
+
+5. Sobre pesquisa no sistema Linux, é correto afirmar que:
+
+A) find localiza arquivos e diretórios com base em critérios como nome, tipo, tamanho, permissão e data.
+B) grep serve apenas para listar diretórios vazios.
+C) locate sempre faz uma busca em tempo real no disco, sem depender de base de dados.
+D) whereis substitui completamente o uso de find.
+E) which pesquisa conteúdo dentro de arquivos de texto.
+
+Alternativa correta: A
+
+6. A função principal do grep é:
+
+A) Exibir o espaço livre em disco.
+B) Procurar padrões de texto em arquivos ou saídas de comandos.
+C) Criar links simbólicos entre arquivos.
+D) Alterar o dono de arquivos e diretórios.
+E) Mostrar a documentação completa de um comando.
+
+Alternativa correta: B
+
+7. Sobre links simbólicos e hard links no Linux, a alternativa correta é:
+
+A) Link simbólico e hard link são sempre cópias completas do arquivo original.
+B) O link simbólico aponta para um caminho, enquanto o hard link aponta para o mesmo inode do arquivo.
+C) O hard link deixa de funcionar sempre que o arquivo original é renomeado.
+D) O link simbólico não pode apontar para diretórios.
+E) Ambos deixam de existir automaticamente quando o arquivo original é lido.
+
+Alternativa correta: B
+
+8. Redirecionamentos e pipes são importantes porque:
+
+A) Permitem conectar comandos e controlar entrada, saída e erros no terminal.
+B) Servem apenas para executar comandos como usuário root.
+C) São usados somente para criar redes entre servidores.
+D) Substituem a necessidade de arquivos de configuração.
+E) Funcionam apenas dentro do editor vim.
+
+Alternativa correta: A
+
+9. Filtros como cut, awk, sort, uniq, tr, xargs e tee ajudam principalmente a:
+
+A) Instalar serviços automaticamente no Linux.
+B) Tratar, transformar, organizar, combinar e reaproveitar saídas de texto em pipelines.
+C) Criar novas partições de disco.
+D) Configurar regras de firewall na GCP.
+E) Monitorar somente processos do kernel.
+
+Alternativa correta: B
+
+10. Em administração Linux, códigos de retorno e ferramentas como watch são úteis porque:
+
+A) Permitem avaliar se comandos tiveram sucesso ou falha e repetir visualizações periodicamente para monitoramento simples.
+B) Impedem que comandos perigosos sejam executados.
+C) Substituem completamente ferramentas de observabilidade e logs.
+D) Servem apenas para alterar variáveis de ambiente.
+E) Garantem que todos os comandos sejam executados em paralelo.
+
+Alternativa correta: A
+

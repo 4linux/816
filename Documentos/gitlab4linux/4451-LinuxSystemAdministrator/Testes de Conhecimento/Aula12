@@ -1,0 +1,100 @@
+1. Na visão da aula, automação para administração Linux significa principalmente:
+
+A) Criar scripts enormes para substituir completamente o administrador.
+B) Transformar tarefas repetitivas em procedimentos mais consistentes, reutilizáveis e menos sujeitos a erro manual.
+C) Executar todos os comandos manualmente para manter controle total.
+D) Usar apenas ferramentas gráficas para evitar falhas no terminal.
+E) Impedir que backups sejam feitos fora do horário comercial.
+
+Alternativa correta: B
+
+2. Um bom script administrativo deve ter, entre outras práticas:
+
+A) Caminhos relativos, ausência de logs e execução silenciosa.
+B) Variáveis claras, caminhos absolutos, validações, tratamento básico de erro, log simples e impacto controlado.
+C) Apenas comandos em sequência, sem validação, para ficar mais curto.
+D) Dependência obrigatória do shell interativo do usuário.
+E) Execução simultânea permitida para acelerar tarefas críticas.
+
+Alternativa correta: B
+
+3. No início de um script Bash, a linha #!/usr/bin/env bash serve principalmente para:
+
+A) Definir o nome do arquivo de backup.
+B) Indicar que o script deve ser executado usando o interpretador Bash encontrado no ambiente.
+C) Ativar automaticamente o agendamento pelo cron.
+D) Criar variáveis de ambiente permanentes.
+E) Validar a integridade do script com checksum.
+
+Alternativa correta: B
+
+4. A opção set -euo pipefail é usada em scripts Bash porque:
+
+A) Torna o script mais tolerante a erros silenciosos.
+B) Ajuda a tornar o script mais seguro, encerrando em falhas, variáveis indefinidas e erros dentro de pipelines.
+C) Faz o script executar sempre em segundo plano.
+D) Substitui a necessidade de permissões de execução.
+E) Impede que o script use variáveis e funções.
+
+Alternativa correta: B
+
+5. Sobre empacotar e compactar backups, é correto afirmar que:
+
+A) Empacotar reduz o tamanho dos arquivos, enquanto compactar apenas junta diretórios.
+B) Empacotar junta arquivos e diretórios em um único arquivo, enquanto compactar reduz o tamanho do resultado.
+C) As duas operações são sempre idênticas no Linux.
+D) Compactar valida automaticamente a integridade do backup.
+E) Empacotar só funciona com arquivos de texto.
+
+Alternativa correta: B
+
+6. A função principal do sha256sum na rotina de backup é:
+
+A) Reduzir o tamanho do arquivo .tar.gz.
+B) Validar a integridade do backup, detectando alterações ou corrupção no arquivo.
+C) Enviar arquivos automaticamente para outro servidor.
+D) Agendar a execução periódica do backup.
+E) Criar diretórios de restauração segura.
+
+Alternativa correta: B
+
+7. Segundo a aula, um backup confiável precisa ser:
+
+A) Apenas criado e armazenado localmente.
+B) Criado, listado, validado, restaurado e monitorado.
+C) Compactado sem necessidade de teste posterior.
+D) Executado somente de forma manual.
+E) Mantido no mesmo diretório dos dados originais.
+
+Alternativa correta: B
+
+8. O uso de flock em um script de backup agendado é importante porque:
+
+A) Aumenta a velocidade da compactação.
+B) Impede que duas execuções simultâneas do mesmo script se sobreponham.
+C) Cria automaticamente uma cópia remota do backup.
+D) Valida o conteúdo do arquivo .tar.gz.
+E) Substitui a necessidade de logs.
+
+Alternativa correta: B
+
+9. A diferença conceitual entre scp e rsync na aula é que:
+
+A) scp é usado para cópia remota simples, enquanto rsync é útil como complemento para sincronizações recorrentes.
+B) rsync serve apenas para validar checksum, enquanto scp agenda tarefas.
+C) scp só funciona localmente, enquanto rsync só funciona com arquivos compactados.
+D) Ambos fazem exatamente a mesma coisa e não há diferença prática.
+E) scp substitui o uso de chave SSH, enquanto rsync exige senha obrigatória.
+
+Alternativa correta: A
+
+10. Uma causa comum para um script funcionar manualmente, mas falhar no cron, é:
+
+A) O cron sempre executa scripts com ambiente gráfico completo.
+B) O ambiente do cron é mais limitado, podendo ter PATH, permissões, variáveis, chave SSH ou caminhos diferentes do shell interativo.
+C) O cron não permite executar scripts Bash.
+D) O cron apaga arquivos de log antes da execução.
+E) Scripts agendados não podem usar caminhos absolutos.
+
+Alternativa correta: B
+

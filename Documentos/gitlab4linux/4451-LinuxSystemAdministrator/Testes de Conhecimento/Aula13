@@ -1,0 +1,100 @@
+1. Na visão da aula, hardening básico significa principalmente:
+
+A) Transformar o servidor em uma arquitetura corporativa complexa.
+B) Garantir que o servidor esteja atualizado, controlado, verificável, com serviços, portas, logs, backup, storage e acesso revisados.
+C) Remover todos os serviços do Linux para reduzir riscos.
+D) Publicar qualquer aplicação diretamente na internet sem proxy.
+E) Substituir troubleshooting por reinicializações frequentes.
+
+Alternativa correta: B
+
+2. No projeto final da aula, a instância sysadmin-web-server representa:
+
+A) O ponto de apoio administrativo usado apenas para validação remota.
+B) O servidor final de aplicações, onde ficam NGINX, app703, storage, logs e backup local.
+C) A máquina usada exclusivamente para rodar o Goose.
+D) Um servidor temporário sem papel operacional.
+E) Um ambiente usado apenas para testar comandos de rede.
+
+Alternativa correta: B
+
+3. A instância sysadmin-ops-server é usada principalmente para:
+
+A) Hospedar o backend app703 em produção.
+B) Servir como ponto de apoio para validação remota, troubleshooting e uso controlado do Goose.
+C) Substituir o NGINX como frontend HTTP.
+D) Armazenar o arquivo principal de configuração do SSH da aplicação.
+E) Executar diretamente o serviço publicado na porta 80.
+
+Alternativa correta: B
+
+4. Na arquitetura final da aula, o NGINX tem como papel principal:
+
+A) Substituir o serviço app703.
+B) Atuar como frontend HTTP e proxy reverso para publicar a aplicação.
+C) Rodar como banco de dados da aplicação.
+D) Executar backups agendados do servidor.
+E) Gerenciar usuários e permissões do Linux.
+
+Alternativa correta: B
+
+5. O fluxo esperado de publicação da aplicação é:
+
+A) Cliente → app703 na porta 8001 pública → NGINX.
+B) Cliente → NGINX na porta 80 → app703 em 127.0.0.1:8001.
+C) Cliente → SSH na porta 22 → NGINX → backup.
+D) Cliente → Goose → app703 → storage persistente.
+E) Cliente → /etc/fstab → NGINX → aplicação.
+
+Alternativa correta: B
+
+6. A aula recomenda manter o app703 ouvindo em 127.0.0.1:8001 porque:
+
+A) Assim ele fica acessível diretamente para qualquer cliente externo.
+B) O backend permanece interno, enquanto o NGINX se torna o ponto oficial de entrada.
+C) O NGINX deixa de ser necessário para publicar a aplicação.
+D) A porta 8001 passa a substituir a porta 80.
+E) O SSH passa a autenticar usuários HTTP automaticamente.
+
+Alternativa correta: B
+
+7. Antes de recarregar o NGINX após uma alteração de configuração, a prática correta é:
+
+A) Recarregar imediatamente para aplicar a mudança o quanto antes.
+B) Testar a configuração para evitar aplicar uma sintaxe inválida.
+C) Reiniciar a máquina para limpar configurações antigas.
+D) Apagar os logs para não misturar mensagens.
+E) Parar o backend app703 para evitar conflito de porta.
+
+Alternativa correta: B
+
+8. Nos critérios mínimos de “production-ready” do escopo da aula, o servidor deve:
+
+A) Ter apenas o SSH ativo e todos os demais serviços desligados.
+B) Estar atualizado, com SSH seguro, storage montado, backup validado, logs úteis, NGINX e app703 ativos e publicação funcionando pela rede interna.
+C) Publicar o backend diretamente na porta 8001 para facilitar testes.
+D) Ignorar falhas em systemctl --failed se a aplicação responder.
+E) Depender exclusivamente do Goose para validar a operação.
+
+Alternativa correta: B
+
+9. No capstone, uma falha em que o NGINX continua ativo, mas a porta 8001 deixa de responder, indica principalmente:
+
+A) Falha provável no backend app703.
+B) Erro obrigatório no arquivo /etc/fstab.
+C) Problema exclusivo de autenticação SSH.
+D) Falha no job de backup remoto.
+E) Excesso de logs no /var/log/nginx.
+
+Alternativa correta: A
+
+10. O método de troubleshooting consolidado na aula defende que o administrador deve:
+
+A) Reiniciar o servidor antes de investigar qualquer evidência.
+B) Confirmar o sintoma, isolar a camada afetada, consultar serviços e logs, validar processo e porta, aplicar a menor correção possível e retestar.
+C) Alterar NGINX, SSH, backup e storage ao mesmo tempo para acelerar a solução.
+D) Confiar em uma única evidência quando ela parecer suficiente.
+E) Usar o Goose para executar comandos sem validação manual.
+
+Alternativa correta: B
+

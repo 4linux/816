@@ -1,0 +1,100 @@
+1. Na visão da aula, a sequência conceitual mais comum para usar um novo disco no Linux é:
+
+A) ponto de montagem → filesystem → partição → disco → dados.
+B) dispositivo de bloco → partição → sistema de arquivos → ponto de montagem → dados.
+C) usuário → grupo → permissão → serviço → porta.
+D) pacote → repositório → processo → filesystem → backup.
+E) swap → RAM → kernel → shell → aplicação.
+
+Alternativa correta: B
+
+2. No contexto da aula, o disco adicional anexado à instância de aplicações será usado principalmente para:
+
+A) Substituir o disco raiz da instância.
+B) Criar uma área separada de dados e backup em /srv/703/backup.
+C) Armazenar somente arquivos temporários do sistema.
+D) Executar o Goose diretamente na instância de aplicações.
+E) Remover a necessidade de filesystem no Linux.
+
+Alternativa correta: B
+
+3. A diferença entre disco, partição e sistema de arquivos é que:
+
+A) Disco é sempre um diretório, partição é sempre um arquivo e filesystem é sempre uma aplicação.
+B) Disco é o dispositivo físico ou virtual, partição é uma divisão lógica dele e sistema de arquivos é a estrutura usada para organizar dados nessa partição.
+C) Disco, partição e sistema de arquivos são nomes diferentes para o mesmo recurso.
+D) Partição só existe em memória RAM, enquanto disco só existe em /etc/fstab.
+E) Sistema de arquivos é usado apenas para configurar swap.
+
+Alternativa correta: B
+
+4. O ponto de montagem no Linux representa:
+
+A) O diretório onde um sistema de arquivos passa a ficar acessível.
+B) O nome do disco dentro da GCP.
+C) O UUID gerado automaticamente para o usuário.
+D) O processo responsável por formatar uma partição.
+E) A senha usada para abrir um volume criptografado.
+
+Alternativa correta: A
+
+5. A aula recomenda usar UUID em montagens persistentes porque:
+
+A) O UUID muda a cada reinicialização e força o sistema a detectar o disco novamente.
+B) O UUID identifica o filesystem de forma mais estável do que nomes como /dev/sdb1, que podem variar em alguns cenários.
+C) O UUID substitui a necessidade de criar ponto de montagem.
+D) O UUID impede que o disco seja formatado acidentalmente.
+E) O UUID é obrigatório apenas para volumes criptografados com LUKS.
+
+Alternativa correta: B
+
+6. O arquivo /etc/fstab é importante porque:
+
+A) Armazena exclusivamente senhas de usuários do sistema.
+B) Define montagens persistentes que podem ser aplicadas automaticamente no boot.
+C) Lista apenas os processos em execução.
+D) Substitui comandos de inspeção como lsblk e findmnt.
+E) É usado somente para configurar permissões de arquivos.
+
+Alternativa correta: B
+
+7. Antes de reiniciar um servidor após editar o /etc/fstab, a prática recomendada pela aula é:
+
+A) Reiniciar imediatamente para descobrir se há erro.
+B) Apagar o backup do arquivo original para evitar conflito.
+C) Validar a configuração de montagem para evitar problemas no boot.
+D) Remover o UUID e usar sempre /dev/sdb1.
+E) Desmontar o disco raiz do sistema.
+
+Alternativa correta: C
+
+8. Sobre swap, é correto afirmar que:
+
+A) Swap substitui completamente a necessidade de memória RAM.
+B) Swap é uma área de disco usada como apoio à memória, especialmente em situações de pressão de RAM.
+C) Swap serve apenas para armazenar backups persistentes.
+D) Swap é obrigatória para montar sistemas de arquivos ext4.
+E) Swap criptografa automaticamente todos os dados do disco.
+
+Alternativa correta: B
+
+9. A principal regra de segurança apresentada sobre fsck é:
+
+A) Rodar sempre em qualquer filesystem montado para corrigir erros mais rápido.
+B) Usar apenas em arquivos de texto dentro de /var/log.
+C) Não executar reparo com fsck em filesystem montado e em uso.
+D) Executar sempre depois de criar qualquer diretório.
+E) Usar fsck para criar UUIDs novos em partições.
+
+Alternativa correta: C
+
+10. A diferença conceitual entre LUKS e LVM é que:
+
+A) LUKS organiza volumes em grupos, enquanto LVM criptografa dados em repouso.
+B) LUKS protege dados com criptografia, enquanto LVM organiza discos e partições em volumes lógicos.
+C) LUKS e LVM fazem exatamente a mesma coisa.
+D) LVM só funciona para swap, enquanto LUKS só funciona para logs.
+E) LUKS substitui o filesystem, enquanto LVM substitui o ponto de montagem.
+
+Alternativa correta: B
+

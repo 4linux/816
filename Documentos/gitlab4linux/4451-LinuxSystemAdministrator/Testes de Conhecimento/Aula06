@@ -1,0 +1,100 @@
+1. Na visão da aula, o objetivo principal de administrar usuários, permissões e acesso seguro no Linux é:
+
+A) Evitar completamente o uso de contas individuais.
+B) Organizar identidades, grupos, permissões, sudo e SSH de forma controlada e próxima de um ambiente real.
+C) Substituir permissões por acesso irrestrito ao usuário root.
+D) Usar apenas senhas simples para facilitar o login remoto.
+E) Impedir que usuários comuns tenham diretórios pessoais.
+
+Alternativa correta: B
+
+2. No Linux, UID e GID representam principalmente:
+
+A) O endereço IP da máquina e a porta de acesso SSH.
+B) Identificadores numéricos de usuários e grupos.
+C) Permissões especiais aplicadas a arquivos imutáveis.
+D) Variáveis de ambiente usadas pelo shell.
+E) Códigos de retorno de comandos administrativos.
+
+Alternativa correta: B
+
+3. Sobre grupos primários e secundários, é correto afirmar que:
+
+A) O grupo primário influencia a criação de arquivos, enquanto grupos secundários ajudam a conceder acessos compartilhados.
+B) Grupos secundários substituem completamente o usuário dono de um arquivo.
+C) Todo usuário Linux pode ter apenas um grupo e nenhum outro.
+D) O grupo primário serve apenas para autenticação SSH.
+E) Grupos secundários são usados somente por contas de sistema.
+
+Alternativa correta: A
+
+4. A aula recomenda consultar bases de usuários e grupos com getent porque:
+
+A) Ele apaga entradas inválidas automaticamente.
+B) Ele edita /etc/passwd, /etc/shadow e /etc/group com mais segurança.
+C) Ele consulta as bases respeitando a configuração do sistema, inclusive possíveis fontes externas de identidade.
+D) Ele substitui a necessidade de permissões administrativas.
+E) Ele cria usuários e grupos automaticamente quando não encontra uma entrada.
+
+Alternativa correta: C
+
+5. Sobre /etc/passwd, /etc/shadow, /etc/group e /etc/gshadow, a alternativa correta é:
+
+A) Todos armazenam senhas em texto puro.
+B) /etc/passwd guarda informações gerais das contas, enquanto /etc/shadow armazena informações sensíveis de senha e expiração.
+C) /etc/group armazena apenas logs de acesso SSH.
+D) /etc/gshadow substitui completamente o uso de grupos no Linux.
+E) Esses arquivos não têm relação com identidade local no sistema.
+
+Alternativa correta: B
+
+6. Em permissões tradicionais Linux, as permissões r, w e x significam, respectivamente:
+
+A) remover, escrever e exportar.
+B) reiniciar, verificar e executar.
+C) leitura, escrita e execução.
+D) root, workdir e xterm.
+E) rota, web e exclusão.
+
+Alternativa correta: C
+
+7. Em diretórios Linux, a permissão x é especialmente importante porque:
+
+A) Permite entrar ou atravessar o diretório no caminho até um arquivo.
+B) Criptografa todos os arquivos dentro do diretório.
+C) Remove automaticamente arquivos antigos.
+D) Transforma o diretório em link simbólico.
+E) Impede que o diretório seja listado por qualquer usuário.
+
+Alternativa correta: A
+
+8. A umask é importante porque:
+
+A) Define o UID fixo de todos os usuários novos.
+B) Influencia as permissões padrão de novos arquivos e diretórios.
+C) Bloqueia contas após tentativas de login inválidas.
+D) Remove ACLs de diretórios compartilhados.
+E) Substitui comandos como chmod, chown e chgrp.
+
+Alternativa correta: B
+
+9. Sobre permissões especiais, a alternativa correta é:
+
+A) SUID, SGID e Sticky Bit têm exatamente o mesmo efeito.
+B) SGID em diretórios ajuda novos arquivos a herdarem o grupo do diretório, enquanto Sticky Bit evita que usuários removam arquivos de outros em diretórios compartilhados.
+C) Sticky Bit permite login remoto sem senha.
+D) SUID só pode ser aplicado em diretórios temporários.
+E) SGID impede qualquer usuário de criar arquivos.
+
+Alternativa correta: B
+
+10. Na configuração de SSH seguro da aula, o hardening básico busca principalmente:
+
+A) Permitir login remoto direto como root para facilitar administração.
+B) Usar autenticação por chave, evitar login como root, desabilitar senha e restringir usuários permitidos.
+C) Remover o arquivo authorized_keys após cada conexão.
+D) Liberar acesso SSH para qualquer usuário local.
+E) Substituir SSH por acesso anônimo via navegador.
+
+Alternativa correta: B
+

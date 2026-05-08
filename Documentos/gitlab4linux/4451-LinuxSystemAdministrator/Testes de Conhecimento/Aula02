@@ -1,0 +1,100 @@
+1. Na visão da aula, o objetivo principal da operação prática do Linux é:
+
+A) Substituir o terminal por ferramentas gráficas sempre que possível.
+B) Operar o Linux com segurança pela linha de comando, entendendo ambiente, shell, arquivos e navegação.
+C) Configurar apenas aplicações web sem conhecer o sistema operacional.
+D) Evitar o uso de comandos para reduzir riscos operacionais.
+E) Usar o Goose para executar todos os comandos automaticamente.
+
+Alternativa correta: B
+
+2. Na topologia apresentada na aula, a instância de aplicações (sysadmin-web-server) tem como papel principal:
+
+A) Servir como máquina de apoio para diagnósticos e uso do Goose.
+B) Hospedar serviços e a aplicação do curso nas próximas aulas.
+C) Substituir o Cloud Shell da GCP.
+D) Armazenar apenas arquivos temporários da sessão.
+E) Executar exclusivamente comandos de auditoria do usuário.
+
+Alternativa correta: B
+
+3. A instância de operações (sysadmin-ops-server) é usada principalmente para:
+
+A) Hospedar a aplicação final do curso em produção.
+B) Centralizar acesso remoto, diagnóstico, cópia de arquivos, operações auxiliares e uso pontual do Goose.
+C) Substituir a instância de aplicações em todos os módulos.
+D) Armazenar exclusivamente logs do NGINX.
+E) Impedir o uso de comandos Linux manuais.
+
+Alternativa correta: B
+
+4. No Linux, o shell pode ser definido como:
+
+A) Um serviço de rede responsável por liberar portas no firewall.
+B) O interpretador de comandos usado para interagir com o sistema operacional.
+C) Um diretório obrigatório dentro de /etc.
+D) Uma ferramenta usada apenas para editar arquivos de texto.
+E) Um tipo de disco usado para armazenar logs.
+
+Alternativa correta: B
+
+5. A diferença entre comandos internos e externos é que:
+
+A) Comandos internos são arquivos em /usr/bin, enquanto externos existem apenas na memória.
+B) Comandos internos pertencem ao próprio shell, enquanto comandos externos são executáveis presentes no sistema de arquivos.
+C) Comandos externos só funcionam no usuário root.
+D) Comandos internos dependem sempre da variável PATH.
+E) Não existe diferença prática entre eles no Linux.
+
+Alternativa correta: B
+
+6. A variável PATH é importante porque:
+
+A) Define o nome do usuário atual da sessão.
+B) Indica em quais diretórios o shell deve procurar executáveis quando um comando é digitado sem caminho completo.
+C) Armazena o conteúdo dos arquivos temporários.
+D) Informa o tamanho real em disco de cada diretório.
+E) Substitui a necessidade de permissões no sistema.
+
+Alternativa correta: B
+
+7. Variáveis como HOME, USER, SHELL e PATH ajudam o administrador porque:
+
+A) Apagam automaticamente arquivos antigos da sessão.
+B) Mostram informações do ambiente atual que influenciam a execução de comandos e o comportamento dos programas.
+C) Criam novos usuários sempre que o terminal é aberto.
+D) Garantem que todos os comandos serão executados como root.
+E) Substituem o uso de caminhos absolutos no sistema.
+
+Alternativa correta: B
+
+8. Na estrutura básica do sistema de arquivos Linux, o diretório /etc é associado principalmente a:
+
+A) Arquivos de configuração do sistema e serviços.
+B) Diretórios pessoais dos usuários comuns.
+C) Logs variáveis de aplicações e serviços.
+D) Arquivos temporários apagados a cada comando.
+E) Executáveis administrativos não essenciais.
+
+Alternativa correta: A
+
+9. Sobre caminhos no Linux, é correto afirmar que:
+
+A) Caminhos absolutos dependem sempre do diretório atual.
+B) Caminhos relativos começam obrigatoriamente com /.
+C) O atalho .. representa o diretório pai, enquanto . representa o diretório atual.
+D) O atalho ~ representa sempre a raiz do sistema.
+E) O atalho - remove o diretório anterior do histórico.
+
+Alternativa correta: C
+
+10. Sobre metacaracteres e curingas do shell, a alternativa correta é:
+
+A) São processados pelo comando depois que ele já iniciou sua execução.
+B) São usados apenas para editar arquivos de configuração.
+C) São expandidos pelo shell antes da execução do comando, permitindo selecionar arquivos por padrões.
+D) Funcionam somente dentro do diretório /etc.
+E) Substituem completamente comandos como find, ls e grep.
+
+Alternativa correta: C
+
